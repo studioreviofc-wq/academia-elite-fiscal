@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:#0A0E1A;color:#F0F4FF;padding:60px 24px;-webkit-font-smoothing:antialiased}
+
+:root{
+  --bg:#06080F;--bg-s:#0A0E1A;--bg-r:#0D1322;--bg-e:#121929;--bg-ov:#19233A;
+  --blue:#0EA5E9;--blue-b:#38BDF8;--blue-d:#0077DD;
+  --glow-s:0 0 20px rgba(14,165,233,.25);
+  --border:rgba(14,165,233,.16);
+  --text2:#8FA3C4;--text3:#48596E;
+  --r-md:12px;--r-lg:18px;
+}
+
+.widget{max-width:1080px;margin:0 auto}
+
+/* HEADER */
+.w-label{
+  font-family:'Outfit',sans-serif;font-size:11px;font-weight:600;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--blue);
+  display:flex;align-items:center;gap:14px;margin-bottom:20px;
+}
+.w-label::after{content:'';flex:1;height:1px;background:rgba(14,165,233,.1)}
+.w-title{
+  font-family:'Outfit',sans-serif;font-size:clamp(1.8rem,3.5vw,2.8rem);
+  font-weight:800;letter-spacing:-.04em;line-height:1.1;
+  color:#F0F4FF;margin-bottom:48px;
+}
+.w-title span{color:var(--blue-b)}
+
+/* TABS NAV */
+.tabs-nav{
+  display:flex;justify-content:center;
+  background:var(--bg);border-radius:12px;padding:4px;
+  border:1px solid rgba(14,165,233,.1);
+  max-width:560px;margin:0 auto 48px;
+}
+.tab-btn{
+  flex:1;font-family:'Outfit',sans-serif;font-size:12px;font-weight:600;
+  letter-spacing:.06em;text-transform:uppercase;
+  padding:12px 16px;border-radius:8px;border:none;cursor:pointer;
+  background:transparent;color:var(--text3);
+  transition:all .22s cubic-bezier(0,0,.2,1);white-space:nowrap;
+}
+.tab-btn.active{
+  background:var(--bg-e);color:var(--blue-b);
+  box-shadow:var(--glow-s),0 0 0 1px rgba(14,165,233,.2);
+}
+.tab-btn:hover:not(.active){color:var(--text2);background:rgba(14,165,233,.04)}
+
+/* PANELS */
+.tab-panel{display:none}.tab-panel.active{display:block}
+.tab-header{margin-bottom:32px}
+.tab-header h3{
+  font-family:'Outfit',sans-serif;font-size:clamp(1.4rem,2.5vw,1.9rem);
+  font-weight:800;letter-spacing:-.04em;color:#F0F4FF;margin-bottom:10px;
+}
+.tab-header h3 span{color:var(--blue-b)}
+.tab-header p{font-size:15px;color:var(--text2);line-height:1.7}
+
+/* GRID */
+.checklist-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+  gap:10px;
+}
+.check-item{
+  display:flex;align-items:flex-start;gap:12px;
+  background:var(--bg-e);border:1px solid rgba(14,165,233,.08);
+  border-radius:var(--r-md);padding:14px 16px;
+  transition:border-color .2s,box-shadow .2s;
+}
+.check-item:hover{border-color:var(--border);box-shadow:var(--glow-s)}
+.ci-icon{
+  flex-shrink:0;width:22px;height:22px;
+  background:rgba(14,165,233,.1);border:1px solid rgba(14,165,233,.25);
+  border-radius:5px;display:flex;align-items:center;justify-content:center;margin-top:1px;
+}
+.ci-icon svg{width:11px;height:11px;stroke:#38BDF8;stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ci-text{font-size:14px;color:var(--text2);line-height:1.5}
+.ci-text strong{color:#F0F4FF;font-weight:600}
+
+@media(max-width:600px){
+  .tabs-nav{flex-wrap:wrap}
+  .checklist-grid{grid-template-columns:1fr}
+  body{padding:40px 16px}
+}
+</style>
+</head>
+<body>
+<div class="widget">
+
+  <div class="w-label">— O Que Você Acessa —</div>
+  <h2 class="w-title">Conteúdo completo da <span>Academia Elite Fiscal</span></h2>
+
+  <div class="tabs-nav">
+    <button class="tab-btn active" data-tab="base">Base Tributária</button>
+    <button class="tab-btn" data-tab="reforma">Reforma Tributária</button>
+    <button class="tab-btn" data-tab="negocios">Negócios</button>
+  </div>
+
+  <!-- BASE TRIBUTÁRIA -->
+  <div class="tab-panel active" id="tab-base">
+    <div class="tab-header">
+      <h3>Base Tributária — <span>Sistema Atual</span></h3>
+      <p>Fundamentos sólidos e especializações completas para atender qualquer cliente com segurança.</p>
+    </div>
+    <div class="checklist-grid">
+      <div class="check-item"><div class="ci-icon"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div><div class="ci-text"><strong>Start Fiscal</strong> — Fundamentos sólidos para quem quer eliminar as lacunas</div></div>
+      <div class="check-item"><div class="ci-icon"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div><div class="ci-text"><strong>Formação Expert em Simples Nacional</strong></div></div>
+      <div class="check-item"><div class="ci-icon"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div><div class="ci-text"><strong>Formação Expert em Lucro Presumido</strong></div></div>
+      <div class="check-item"><div class="ci-icon"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div><div class="ci-text"><strong>Formação Expert em Lucro Real</strong></div></div>
+      <div class="check-item"><div class="ci-icon"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div><div class="ci-text"><strong>Curso ICMS</strong> + Checklist de Apuração</div></div>
+      <div class="check-item"><div class="ci-icon"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div><div class="ci-text"><strong>Curso PIS/COFINS</strong></div></div>
+      <div class="check-item"><div class="ci-icon"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div><div class="ci-text"><strong>Treinamento ISS</strong></div></div>
+      <div class="check-item"><div class="ci-icon"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div><div class="ci-text"><strong>Curso SPED ICMS + DEFIS</strong></div></div>
+      <div class="check-item"><div class="ci-icon"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div><div class="ci-text"><strong>Classificação Fiscal</strong> — NCM/NBS sem erros</div></div>
+      <div class="check-item"><div class="ci-icon"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div><div class="ci-text"><strong>Planejamento Tributário Estratégico</strong> — redução legal de carga</div></div>
+      <div class="check-item"><div class="ci-icon"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div><div class="ci-text"><strong>Auditoria de ICMS</strong> — identificação de contingências</div></div>
+      <div class="check-item"><div class="ci-icon"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div><div class="ci-text"><strong>Contencioso Administrativo em ICMS:</strong> Teoria, Estratégias e Casos Práticos</div></div>
+      <div class="check-item"><div class="ci-icon"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div><div class="ci-text"><strong>Contabilidade Tributária para Infoprodutos</strong></div></div>
+      <div class="check-item"><div class="ci-icon"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div><div class="ci-text"><strong>Imersão ECD x ECF</strong></div></div>
+    </div>
+  </div>
+
+  <!-- REFORMA TRIBUTÁRIA -->
+  <div class="tab-panel" id="tab-reforma">
+    <div class="tab-header">
+      <h3>Reforma Tributária — <span>O Novo Sistema</span></h3>
+      <p>Tudo sobre IBS, CBS, Split Payment e o período de transição 2026–2033 — com atualizações contínuas.</p>
+    </div>
+    <div class="checklist-grid">
+      <div class="check-item"><div class="ci-icon"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div><div class="ci-text"><strong>IBS e CBS na prática:</strong> cálculo, escrituração e obrigações acessórias</div></div>
+      <div class="check-item"><div class="ci-icon"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div><div class="ci-text"><strong>Split Payment:</strong> como funciona, impacto no fluxo de caixa e orientação ao cliente</div></div>
+      <div class="check-item"><div class="ci-icon"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div><div class="ci-text"><strong>Imposto Seletivo:</strong> produtos impactados e estratégias</div></div>
+      <div class="check-item"><div class="ci-icon"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div><div class="ci-text"><strong>Simples Nacional na nova era:</strong> oportunidades e riscos durante a transição</div></div>
+      <div class="check-item"><div class="ci-icon"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div><div class="ci-text"><strong>Lucro Presumido e Lucro Real pós-Reforma:</strong> ajustes e aproveitamento de créditos</div></div>
+      <div class="check-item"><div class="ci-icon"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div><div class="ci-text"><strong>Regimes diferenciados e setores específicos:</strong> o que muda para cada tipo de cliente</div></div>
+      <div class="check-item"><div class="ci-icon"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div><div class="ci-text"><strong>Período de transição 2026–2033:</strong> o que fazer em cada etapa</div></div>
+      <div class="check-item"><div class="ci-icon"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div><div class="ci-text"><strong>Atualizações contínuas</strong> conforme novas regulamentações são publicadas</div></div>
+    </div>
+  </div>
+
+  <!-- NEGÓCIOS -->
+  <div class="tab-panel" id="tab-negocios">
+    <div class="tab-header">
+      <h3>Negócios e <span>Posicionamento</span></h3>
+      <p>Como transformar conhecimento técnico em autoridade e honorários maiores.</p>
+    </div>
+    <div class="checklist-grid">
+      <div class="check-item"><div class="ci-icon"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div><div class="ci-text"><strong>Como iniciar na Consultoria Tributária</strong></div></div>
+      <div class="check-item"><div class="ci-icon"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div><div class="ci-text"><strong>Marketing Digital para Contadores</strong> — atração de clientes de alto valor</div></div>
+      <div class="check-item"><div class="ci-icon"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div><div class="ci-text"><strong>Combo Contabilidade Lucrativa</strong></div></div>
+      <div class="check-item"><div class="ci-icon"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div><div class="ci-text"><strong>Acesso a gravações de workshops e lives selecionados</strong></div></div>
+    </div>
+  </div>
+
+</div>
+<script>
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const tab = btn.dataset.tab;
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + tab).classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
