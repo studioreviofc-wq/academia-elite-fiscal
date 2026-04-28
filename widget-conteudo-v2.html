@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:#06080F;color:#F0F4FF;padding:64px 32px;-webkit-font-smoothing:antialiased}
+
+.w{max-width:1080px;margin:0 auto}
+
+/* LABEL */
+.w-pill{
+  display:inline-block;
+  background:rgba(14,165,233,.08);
+  border:1px solid rgba(14,165,233,.2);
+  border-radius:99px;
+  padding:5px 14px;
+  font-family:'Outfit',sans-serif;
+  font-size:11px;font-weight:600;
+  letter-spacing:.16em;text-transform:uppercase;
+  color:#38BDF8;margin-bottom:20px;
+}
+
+/* TITLE */
+.w-title{
+  font-family:'Outfit',sans-serif;
+  font-size:clamp(1.9rem,3.5vw,2.7rem);
+  font-weight:800;letter-spacing:-.04em;line-height:1.15;
+  color:#F0F4FF;margin-bottom:40px;
+}
+.w-title .hl{color:#38BDF8}
+
+/* TABS NAV */
+.tabs-nav{
+  display:inline-flex;
+  background:#0D1322;
+  border:1px solid rgba(14,165,233,.12);
+  border-radius:14px;
+  padding:5px;
+  gap:4px;
+  margin-bottom:28px;
+}
+.tab-btn{
+  font-family:'Outfit',sans-serif;font-size:13px;font-weight:600;
+  padding:11px 22px;border-radius:10px;border:none;cursor:pointer;
+  background:transparent;color:#48596E;
+  transition:all .2s cubic-bezier(0,0,.2,1);
+  white-space:nowrap;letter-spacing:.01em;
+}
+.tab-btn.active{
+  background:#F0F4FF;color:#06080F;
+  box-shadow:0 2px 12px rgba(0,0,0,.4);
+}
+.tab-btn:hover:not(.active){color:#8FA3C4}
+
+/* PANEL CARD */
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+
+.panel-card{
+  background:#0D1322;
+  border:1px solid rgba(14,165,233,.1);
+  border-radius:20px;
+  padding:40px 44px;
+}
+
+.panel-title{
+  font-family:'Outfit',sans-serif;
+  font-size:clamp(1.4rem,2.5vw,1.8rem);
+  font-weight:800;letter-spacing:-.04em;
+  color:#F0F4FF;margin-bottom:28px;
+}
+.panel-title .hl{color:#38BDF8}
+
+/* GRID LIST */
+.items-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:0;
+}
+.item{
+  display:flex;align-items:flex-start;gap:12px;
+  padding:11px 12px 11px 0;
+  border-bottom:1px solid rgba(14,165,233,.06);
+  font-size:14px;color:#8FA3C4;line-height:1.45;
+}
+.item:nth-last-child(-n+2){border-bottom:none}
+/* se ímpar, o último item não tem borda */
+.items-grid.odd .item:last-child{border-bottom:none}
+
+.item-icon{
+  flex-shrink:0;
+  width:20px;height:20px;
+  border-radius:50%;
+  border:1.5px solid rgba(14,165,233,.35);
+  display:flex;align-items:center;justify-content:center;
+  margin-top:1px;
+}
+.item-icon svg{
+  width:9px;height:9px;
+  stroke:#38BDF8;stroke-width:2.5;fill:none;
+  stroke-linecap:round;stroke-linejoin:round;
+}
+.item strong{color:#E2EAFF;font-weight:600}
+
+/* SETORIAL - 3 cols */
+.items-grid-3{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:0;
+}
+.items-grid-3 .item{border-bottom:1px solid rgba(14,165,233,.06);padding-right:8px}
+.items-grid-3 .item:nth-last-child(-n+3){border-bottom:none}
+.sector-num{
+  font-family:'Outfit',sans-serif;font-size:10px;font-weight:700;
+  color:#0EA5E9;min-width:24px;margin-right:2px;letter-spacing:.04em;
+}
+.extras-row{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:0;
+  border-top:1px solid rgba(14,165,233,.1);margin-top:4px;padding-top:4px;
+}
+.extras-row .item{color:#38BDF8}
+
+@media(max-width:720px){
+  .items-grid,.items-grid-3{grid-template-columns:1fr}
+  .item:nth-last-child(-n+2){border-bottom:1px solid rgba(14,165,233,.06)}
+  .item:last-child{border-bottom:none}
+  .items-grid-3 .item:nth-last-child(-n+3){border-bottom:1px solid rgba(14,165,233,.06)}
+  .items-grid-3 .item:last-child{border-bottom:none}
+  .extras-row{grid-template-columns:1fr}
+  .tabs-nav{flex-wrap:wrap;width:100%}
+  .tab-btn{flex:1;text-align:center}
+  body{padding:40px 16px}
+  .panel-card{padding:28px 20px}
+}
+</style>
+</head>
+<body>
+<div class="w">
+
+  <div class="w-pill">O que você acessa</div>
+  <h2 class="w-title">Conteúdo <span class="hl">completo</span> da<br>Academia Elite Fiscal</h2>
+
+  <div class="tabs-nav">
+    <button class="tab-btn active" data-tab="base">Base Tributária</button>
+    <button class="tab-btn" data-tab="reforma">Reforma Tributária</button>
+    <button class="tab-btn" data-tab="setorial">Análise Setorial</button>
+    <button class="tab-btn" data-tab="negocios">Negócios</button>
+  </div>
+
+  <!-- BASE TRIBUTÁRIA -->
+  <div class="tab-panel active" id="tab-base">
+    <div class="panel-card">
+      <div class="panel-title">Base Tributária — <span class="hl">Sistema Atual</span></div>
+      <div class="items-grid">
+        <div class="item"><div class="item-icon"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div><span><strong>Start Fiscal</strong> — Fundamentos sólidos para quem quer eliminar as lacunas</span></div>
+        <div class="item"><div class="item-icon"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div><span><strong>Formação Expert em Simples Nacional</strong></span></div>
+        <div class="item"><div class="item-icon"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div><span><strong>Formação Expert em Lucro Presumido</strong></span></div>
+        <div class="item"><div class="item-icon"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div><span><strong>Formação Expert em Lucro Real</strong></span></div>
+        <div class="item"><div class="item-icon"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div><span><strong>Curso ICMS</strong> + Checklist de Apuração</span></div>
+        <div class="item"><div class="item-icon"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div><span><strong>Curso PIS/COFINS</strong></span></div>
+        <div class="item"><div class="item-icon"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div><span><strong>Treinamento ISS</strong></span></div>
+        <div class="item"><div class="item-icon"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div><span><strong>Curso SPED ICMS + DEFIS</strong></span></div>
+        <div class="item"><div class="item-icon"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div><span><strong>Classificação Fiscal</strong> — NCM/NBS sem erros</span></div>
+        <div class="item"><div class="item-icon"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div><span><strong>Planejamento Tributário Estratégico</strong> — redução legal de carga</span></div>
+        <div class="item"><div class="item-icon"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div><span><strong>Auditoria de ICMS</strong> — identificação de contingências</span></div>
+        <div class="item"><div class="item-icon"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div><span><strong>Contencioso Administrativo em ICMS:</strong> Teoria, Estratégias e Casos Práticos</span></div>
+        <div class="item"><div class="item-icon"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div><span><strong>Contabilidade Tributária para Infoprodutos</strong></span></div>
+        <div class="item"><div class="item-icon"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div><span><strong>Imersão ECD x ECF</strong></span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REFORMA TRIBUTÁRIA -->
+  <div class="tab-panel" id="tab-reforma">
+    <div class="panel-card">
+      <div class="panel-title">Reforma Tributária — <span class="hl">O Novo Sistema</span></div>
+      <div class="items-grid">
+        <div class="item"><div class="item-icon"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div><span><strong>IBS e CBS na prática:</strong> cálculo, escrituração e obrigações acessórias</span></div>
+        <div class="item"><div class="item-icon"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div><span><strong>Split Payment:</strong> como funciona, impacto no fluxo de caixa e orientação ao cliente</span></div>
+        <div class="item"><div class="item-icon"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div><span><strong>Imposto Seletivo:</strong> produtos impactados e estratégias</span></div>
+        <div class="item"><div class="item-icon"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div><span><strong>Simples Nacional na nova era:</strong> oportunidades e riscos durante a transição</span></div>
+        <div class="item"><div class="item-icon"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div><span><strong>Lucro Presumido e Lucro Real pós-Reforma:</strong> ajustes e aproveitamento de créditos</span></div>
+        <div class="item"><div class="item-icon"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div><span><strong>Regimes diferenciados e setores específicos:</strong> o que muda para cada tipo de cliente</span></div>
+        <div class="item"><div class="item-icon"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div><span><strong>Período de transição 2026–2033:</strong> o que fazer em cada etapa</span></div>
+        <div class="item"><div class="item-icon"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div><span><strong>Atualizações contínuas</strong> conforme novas regulamentações são publicadas</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ANÁLISE SETORIAL -->
+  <div class="tab-panel" id="tab-setorial">
+    <div class="panel-card">
+      <div class="panel-title">Análise Setorial — <span class="hl">50 Segmentos</span></div>
+      <div class="items-grid-3">
+        <div class="item"><span class="sector-num">01</span><span>Frigoríficos e Açougues</span></div>
+        <div class="item"><span class="sector-num">02</span><span>Autopeças</span></div>
+        <div class="item"><span class="sector-num">03</span><span>Farmácias e Drogarias</span></div>
+        <div class="item"><span class="sector-num">04</span><span>Bens Móveis Usados e Veículos</span></div>
+        <div class="item"><span class="sector-num">05</span><span>Supermercados</span></div>
+        <div class="item"><span class="sector-num">06</span><span>E-commerce</span></div>
+        <div class="item"><span class="sector-num">07</span><span>Pet Shops</span></div>
+        <div class="item"><span class="sector-num">08</span><span>Restaurantes, Bares e Lanchonetes</span></div>
+        <div class="item"><span class="sector-num">09</span><span>Hotelaria</span></div>
+        <div class="item"><span class="sector-num">10</span><span>Saúde — Consultórios e Clínicas</span></div>
+        <div class="item"><span class="sector-num">11</span><span>Odontologia</span></div>
+        <div class="item"><span class="sector-num">12</span><span>Salões de Beleza</span></div>
+        <div class="item"><span class="sector-num">13</span><span>Escolas e Instituições de Ensino</span></div>
+        <div class="item"><span class="sector-num">14</span><span>Infoprodutores</span></div>
+        <div class="item"><span class="sector-num">15</span><span>Advocacia</span></div>
+        <div class="item"><span class="sector-num">16</span><span>Contabilidade</span></div>
+        <div class="item"><span class="sector-num">17</span><span>Postos de Combustível</span></div>
+        <div class="item"><span class="sector-num">18</span><span>Setor Imobiliário</span></div>
+        <div class="item"><span class="sector-num">19</span><span>Veículos Novos</span></div>
+        <div class="item"><span class="sector-num">20</span><span>Produtor Rural</span></div>
+        <div class="item"><span class="sector-num">21</span><span>Indústria de Panificação e Confeitaria</span></div>
+        <div class="item"><span class="sector-num">22</span><span>Indústria de Sucos e Bebidas Não Alcoólicas</span></div>
+        <div class="item"><span class="sector-num">23</span><span>Indústria de Rações e Alimentos Pet</span></div>
+        <div class="item"><span class="sector-num">24</span><span>Indústria de Massas e Cereais</span></div>
+        <div class="item"><span class="sector-num">25</span><span>Distribuidoras de Alimentos</span></div>
+        <div class="item"><span class="sector-num">26</span><span>Indústria de Bebidas</span></div>
+        <div class="item"><span class="sector-num">27</span><span>Indústria de Carne e Frango</span></div>
+        <div class="item"><span class="sector-num">28</span><span>Setor Hortifruti</span></div>
+        <div class="item"><span class="sector-num">29</span><span>Cemitério e Funerária</span></div>
+        <div class="item"><span class="sector-num">30</span><span>Padaria e Confeitaria Varejista</span></div>
+        <div class="item"><span class="sector-num">31</span><span>Sucata e Reciclagem</span></div>
+        <div class="item"><span class="sector-num">32</span><span>Farmácias de Manipulação</span></div>
+        <div class="item"><span class="sector-num">33</span><span>Clínicas Veterinárias</span></div>
+        <div class="item"><span class="sector-num">34</span><span>Setor de Energia Elétrica</span></div>
+        <div class="item"><span class="sector-num">35</span><span>Transportadoras e Logística</span></div>
+        <div class="item"><span class="sector-num">36</span><span>Clínica de Estética</span></div>
+        <div class="item"><span class="sector-num">37</span><span>Revenda de Pneus</span></div>
+        <div class="item"><span class="sector-num">38</span><span>Locação de Bens Móveis</span></div>
+        <div class="item"><span class="sector-num">39</span><span>Distribuidoras de Medicamentos</span></div>
+        <div class="item"><span class="sector-num">40</span><span>Indústria de Laticínios e Derivados</span></div>
+        <div class="item"><span class="sector-num">41</span><span>Agência de Marketing Digital</span></div>
+        <div class="item"><span class="sector-num">42</span><span>Indústria Têxtil e Confecções</span></div>
+        <div class="item"><span class="sector-num">43</span><span>Agência de Turismo</span></div>
+        <div class="item"><span class="sector-num">44</span><span>Criação de Camarão e Pescado</span></div>
+        <div class="item"><span class="sector-num">45</span><span>Atacadista de Bebidas</span></div>
+        <div class="item"><span class="sector-num">46</span><span>Provedor de Internet</span></div>
+        <div class="item"><span class="sector-num">47</span><span>Desenvolvedores de Software</span></div>
+        <div class="item"><span class="sector-num">48</span><span>Construtoras e Incorporadoras</span></div>
+        <div class="item"><span class="sector-num">49</span><span>Hospitais e Clínicas Cirúrgicas</span></div>
+        <div class="item"><span class="sector-num">50</span><span>Laboratórios de Análises Clínicas</span></div>
+        <div class="item"><span class="sector-num">51</span><span>Transportadora e Logística</span></div>
+      </div>
+      <div class="extras-row">
+        <div class="item"><span class="sector-num" style="color:#38BDF8">+</span><span>Comércio Varejista em Geral</span></div>
+        <div class="item"><span class="sector-num" style="color:#38BDF8">+</span><span>Setor de Serviços em Geral</span></div>
+        <div class="item"><span class="sector-num" style="color:#38BDF8">+</span><span>Setor Industrial em Geral</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NEGÓCIOS -->
+  <div class="tab-panel" id="tab-negocios">
+    <div class="panel-card">
+      <div class="panel-title">Negócios e <span class="hl">Posicionamento</span></div>
+      <div class="items-grid">
+        <div class="item"><div class="item-icon"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div><span><strong>Como iniciar na Consultoria Tributária</strong></span></div>
+        <div class="item"><div class="item-icon"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div><span><strong>Marketing Digital para Contadores</strong> — atração de clientes de alto valor</span></div>
+        <div class="item"><div class="item-icon"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div><span><strong>Combo Contabilidade Lucrativa</strong></span></div>
+        <div class="item"><div class="item-icon"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div><span><strong>Acesso a gravações de workshops e lives selecionados</strong></span></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+<script>
+document.querySelectorAll('.tab-btn').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var tab = btn.getAttribute('data-tab');
+    document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+    document.querySelectorAll('.tab-panel').forEach(function(p){ p.classList.remove('active'); });
+    btn.classList.add('active');
+    document.getElementById('tab-' + tab).classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
