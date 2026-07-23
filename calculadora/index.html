@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora do Simples Nacional: Regime Híbrido x Convencional — Academia Elite Fiscal</title>
+<meta name="description" content="Planilha prática com aula passo a passo para calcular o novo Simples Nacional e mostrar ao cliente a opção que paga menos impostos em 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0D2B5B;
+  --blue:#1464D2;
+  --blue-light:#EAF2FF;
+  --green:#20A95A;
+  --amber:#F5B62A;
+  --bg:#FFFFFF;
+  --bg-alt:#F5F7FA;
+  --text:#132238;
+  --text-2:#617086;
+  --border:#DCE3EC;
+  --radius:18px;
+  --radius-sm:12px;
+  --shadow-sm:0 1px 3px rgba(13,43,91,.06),0 1px 2px rgba(13,43,91,.04);
+  --shadow-md:0 12px 32px -12px rgba(13,43,91,.18);
+  --shadow-lg:0 30px 70px -20px rgba(13,43,91,.28);
+  --container:1180px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color:var(--text);
+  background:var(--bg);
+  line-height:1.6;
+  font-size:17px;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{line-height:1.15;letter-spacing:-.02em;font-weight:800}
+.container{max-width:var(--container);margin:0 auto;padding:0 24px}
+section{position:relative}
+.blue{color:var(--blue)}
+.green{color:var(--green)}
+.amber{color:var(--amber)}
+
+/* Section rhythm */
+.sec{padding:104px 0}
+@media(max-width:768px){.sec{padding:64px 0}}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--blue);background:var(--blue-light);
+  padding:7px 14px;border-radius:100px;margin-bottom:20px;
+}
+.sec-title{font-size:clamp(28px,4vw,42px);margin-bottom:16px}
+.sec-lead{font-size:clamp(17px,2vw,19px);color:var(--text-2);max-width:640px;font-weight:500}
+.center{text-align:center}
+.center .sec-lead{margin-left:auto;margin-right:auto}
+
+/* Reveal animation */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  font-family:inherit;font-weight:800;font-size:17px;cursor:pointer;border:none;
+  padding:18px 34px;border-radius:14px;transition:transform .2s var(--ease),box-shadow .2s var(--ease),background .2s;
+  letter-spacing:.01em;
+}
+.btn:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.btn-cta{
+  background:var(--amber);color:#3d2c00;
+  box-shadow:0 14px 30px -10px rgba(245,182,42,.7);
+}
+.btn-cta:hover{transform:translateY(-3px);box-shadow:0 20px 40px -10px rgba(245,182,42,.85);background:#ffc23e}
+.btn-cta:active{transform:translateY(-1px)}
+.btn-lg{font-size:19px;padding:22px 42px;width:100%}
+@media(min-width:560px){.btn-lg{width:auto}}
+
+/* ---------- Header / Hero ---------- */
+.hero{
+  background:var(--bg-alt);
+  padding:34px 0 0;
+  position:relative;
+  overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:200px;
+  background:linear-gradient(to bottom,transparent,var(--bg));
+}
+.brand{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  font-weight:800;font-size:18px;color:var(--navy);letter-spacing:-.01em;
+}
+.brand-mark{
+  width:34px;height:34px;border-radius:9px;
+  background:linear-gradient(135deg,var(--navy),var(--blue));
+  display:grid;place-items:center;color:#fff;font-size:17px;
+  box-shadow:0 6px 14px -4px rgba(20,100,210,.5);
+}
+.hero-context{display:flex;justify-content:center;margin:22px 0 0}
+.hero-context span{
+  background:var(--navy);color:#fff;font-weight:600;font-size:14px;
+  padding:9px 20px;border-radius:100px;
+  display:inline-flex;align-items:center;gap:9px;
+  box-shadow:0 10px 26px -12px rgba(13,43,91,.6);
+}
+.hero-context .dot{width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 4px rgba(245,182,42,.25)}
+.hero-inner{text-align:center;padding:38px 0 0;position:relative;z-index:2}
+.hero h1{font-size:clamp(30px,5.2vw,54px);max-width:920px;margin:0 auto 20px;line-height:1.1}
+.hero-sub{font-size:clamp(17px,2.3vw,21px);color:var(--text-2);max-width:660px;margin:0 auto;font-weight:500}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:10px;
+  background:#fff;border:1px solid var(--border);
+  padding:10px 18px;border-radius:100px;margin:30px 0 8px;
+  font-weight:700;font-size:14.5px;box-shadow:var(--shadow-sm);
+}
+.hero-badge .chk{width:22px;height:22px;border-radius:50%;background:var(--green);display:grid;place-items:center;flex:none}
+.hero-badge .chk svg{width:12px;height:12px}
+
+/* Notebook mockup */
+.hero-mock{max-width:940px;margin:34px auto -70px;position:relative;z-index:3;padding:0 8px}
+@media(max-width:768px){.hero-mock{margin-bottom:-30px}}
+.floater{
+  position:absolute;background:#fff;border:1px solid var(--border);
+  border-radius:14px;padding:12px 15px;box-shadow:var(--shadow-md);
+  font-size:13.5px;font-weight:700;z-index:5;
+  animation:float 5s ease-in-out infinite;
+}
+.floater small{display:block;font-weight:600;color:var(--text-2);font-size:11px;letter-spacing:.03em;text-transform:uppercase;margin-bottom:2px}
+.floater .big{font-size:20px;font-weight:800;letter-spacing:-.02em}
+.f-econ{top:12%;left:-8px;animation-delay:.2s}
+.f-rec{top:44%;right:-14px;animation-delay:1.1s}
+.f-comp{bottom:16%;left:2%;animation-delay:.6s}
+@media(max-width:640px){
+  .floater{font-size:12px;padding:9px 11px}
+  .floater .big{font-size:16px}
+  .f-econ{left:-2px;top:8%}
+  .f-rec{right:-2px}
+  .f-comp{display:none}
+}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.scroll-cue{
+  display:grid;place-items:center;margin:96px auto 0;position:relative;z-index:4;
+  width:52px;height:52px;border-radius:50%;background:var(--blue);
+  box-shadow:0 14px 30px -8px rgba(20,100,210,.6);color:#fff;
+  animation:bob 1.8s ease-in-out infinite;
+}
+@media(max-width:768px){.scroll-cue{margin-top:56px}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+
+/* ---------- Social proof ---------- */
+.proof{background:var(--bg)}
+.proof-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+@media(max-width:860px){.proof-grid{grid-template-columns:1fr;max-width:460px;margin-inline:auto}}
+.tcard{
+  background:#fff;border:1px solid var(--border);border-radius:var(--radius);
+  padding:26px;box-shadow:var(--shadow-sm);transition:transform .3s var(--ease),box-shadow .3s var(--ease);
+}
+.tcard:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.stars{display:flex;gap:3px;margin-bottom:14px;color:var(--amber)}
+.stars svg{width:17px;height:17px}
+.tcard p{font-size:15.5px;color:var(--text);margin-bottom:20px;font-weight:500}
+.tperson{display:flex;align-items:center;gap:12px}
+.tavatar{width:46px;height:46px;border-radius:50%;flex:none;background:var(--blue-light);display:grid;place-items:center;font-weight:800;color:var(--blue);font-size:16px}
+.tperson strong{display:block;font-size:14.5px}
+.tperson small{color:var(--text-2);font-size:13px;font-weight:600}
+.placeholder-tag{font-size:11px;color:var(--text-2);background:var(--bg-alt);border:1px dashed var(--border);padding:2px 8px;border-radius:6px;margin-left:6px;font-weight:600;vertical-align:middle}
+
+/* ---------- Pain ---------- */
+.pain{background:var(--bg)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+@media(max-width:900px){.two-col{grid-template-columns:1fr;gap:40px}}
+.pain p{margin-bottom:18px;font-size:18px;color:var(--text)}
+.pain p.q{font-weight:800;color:var(--navy);font-size:21px}
+.pain-visual{position:relative}
+.pain-photo{
+  border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-lg);
+  aspect-ratio:4/5;background:linear-gradient(160deg,#26374f,#0D2B5B);position:relative;
+}
+.qcard{
+  position:absolute;background:#fff;border:1px solid var(--border);
+  border-radius:12px;padding:11px 15px;box-shadow:var(--shadow-md);
+  font-size:13.5px;font-weight:700;color:var(--navy);max-width:230px;
+}
+.qcard small{display:block;font-weight:600;color:var(--text-2);font-size:11px;margin-bottom:2px}
+.qc1{top:8%;right:-18px}
+.qc2{bottom:14%;left:-20px}
+@media(max-width:520px){.qc1{right:0}.qc2{left:0}}
+
+/* ---------- Transition (navy) ---------- */
+.transition{background:var(--navy);color:#fff;overflow:hidden}
+.transition::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 20%,rgba(20,100,210,.35),transparent 55%)}
+.transition .container{position:relative;z-index:2}
+.transition p{font-size:clamp(18px,2.3vw,22px);color:#dbe6f7;max-width:820px;margin:0 auto 20px;font-weight:500;text-align:center}
+.transition p.k{color:#fff;font-weight:800;font-size:clamp(20px,2.6vw,26px)}
+.flow{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:44px}
+.flow-step{
+  display:flex;flex-direction:column;align-items:center;gap:12px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
+  border-radius:16px;padding:24px 26px;min-width:180px;
+}
+.flow-step .ic{width:48px;height:48px;border-radius:12px;background:rgba(20,100,210,.28);display:grid;place-items:center;color:#8fc0ff}
+.flow-step span{font-weight:700;font-size:15px}
+.flow-arrow{color:var(--amber);flex:none}
+@media(max-width:720px){.flow{flex-direction:column}.flow-arrow{transform:rotate(90deg)}}
+
+/* ---------- Results ---------- */
+.results{background:var(--bg-alt)}
+.res-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:48px}
+@media(max-width:900px){.res-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.res-grid{grid-template-columns:1fr}}
+.rcard{
+  background:#fff;border:1px solid var(--border);border-radius:var(--radius);
+  padding:28px;box-shadow:var(--shadow-sm);transition:transform .3s var(--ease),box-shadow .3s var(--ease);
+}
+.rcard:hover{transform:translateY(-5px);box-shadow:var(--shadow-md)}
+.rcard .ic{width:52px;height:52px;border-radius:13px;background:var(--blue-light);display:grid;place-items:center;color:var(--blue);margin-bottom:18px}
+.rcard h3{font-size:18px;margin-bottom:8px}
+.rcard p{font-size:15px;color:var(--text-2);font-weight:500}
+.rcard.featured{background:linear-gradient(160deg,#f0fbf4,#fff);border:1.5px solid rgba(32,169,90,.4)}
+.rcard.featured .ic{background:rgba(32,169,90,.14);color:var(--green)}
+.rcard .flag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--green);margin-bottom:14px;text-transform:uppercase;letter-spacing:.05em}
+
+/* ---------- Deliverables ---------- */
+.deliver{background:var(--bg)}
+.del-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:48px}
+@media(max-width:820px){.del-grid{grid-template-columns:1fr}}
+.dcard{
+  background:#fff;border:1px solid var(--border);border-radius:var(--radius);
+  padding:28px;display:flex;gap:22px;box-shadow:var(--shadow-sm);
+  transition:transform .3s var(--ease),box-shadow .3s var(--ease);position:relative;overflow:hidden;
+}
+.dcard:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.dcard .thumb{width:96px;height:96px;flex:none;border-radius:14px;background:var(--blue-light);display:grid;place-items:center;color:var(--blue)}
+.dcard .tag{
+  display:inline-block;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;
+  padding:4px 11px;border-radius:100px;margin-bottom:10px;
+  background:var(--bg-alt);color:var(--text-2);border:1px solid var(--border);
+}
+.dcard .tag.aula{background:#eef4ff;color:var(--blue);border-color:#cfe0ff}
+.dcard .tag.ferramenta{background:#f0fbf4;color:var(--green);border-color:#c5ecd4}
+.dcard .tag.checklist{background:#fff6e3;color:#a9760a;border-color:#f4e2b4}
+.dcard h3{font-size:18px;margin-bottom:7px}
+.dcard p{font-size:14.5px;color:var(--text-2);font-weight:500}
+.dcard.main{grid-column:1/-1;border:2px solid var(--blue);background:linear-gradient(120deg,#f5f9ff,#fff)}
+.dcard.main .thumb{width:132px;height:132px;background:linear-gradient(150deg,var(--navy),var(--blue));color:#fff}
+.dcard .seal{
+  position:absolute;top:0;right:0;background:var(--blue);color:#fff;
+  font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;
+  padding:7px 16px;border-bottom-left-radius:14px;
+}
+@media(max-width:560px){
+  .dcard{flex-direction:column}
+  .dcard.main{flex-direction:row}
+  .dcard.main .thumb{width:96px;height:96px}
+}
+@media(max-width:440px){.dcard.main{flex-direction:column}}
+
+/* ---------- For whom ---------- */
+.forwhom{background:var(--blue-light);overflow:hidden}
+.fw-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:48px}
+@media(max-width:820px){.fw-grid{grid-template-columns:1fr}}
+.fw-col{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:32px;box-shadow:var(--shadow-sm)}
+.fw-col h3{font-size:20px;margin-bottom:22px;display:flex;align-items:center;gap:10px}
+.fw-item{display:flex;gap:13px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--border);font-weight:500;font-size:15.5px}
+.fw-item:last-child{border-bottom:none}
+.fw-ic{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;margin-top:1px}
+.fw-yes .fw-ic{background:rgba(32,169,90,.14);color:var(--green)}
+.fw-no .fw-ic{background:var(--bg-alt);color:var(--text-2);border:1px solid var(--border)}
+.fw-no .fw-item{color:var(--text-2)}
+
+/* ---------- Value anchor ---------- */
+.anchor{background:var(--bg)}
+.anchor-wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+@media(max-width:860px){.anchor-wrap{grid-template-columns:1fr;gap:40px}}
+.anchor p{font-size:18px;color:var(--text);margin-bottom:18px}
+.anchor .hl{font-weight:800;color:var(--navy)}
+.value-stack{display:flex;flex-direction:column;gap:14px}
+.vrow{
+  display:flex;justify-content:space-between;align-items:center;gap:16px;
+  background:#fff;border:1px solid var(--border);border-radius:14px;padding:18px 22px;box-shadow:var(--shadow-sm);
+}
+.vrow .vname{display:flex;align-items:center;gap:13px;font-weight:700;font-size:15.5px}
+.vrow .vic{width:38px;height:38px;border-radius:10px;background:var(--blue-light);display:grid;place-items:center;color:var(--blue);flex:none}
+.vrow .vprice{font-weight:800;font-size:17px;color:var(--navy);white-space:nowrap}
+.vrow.total{background:var(--navy);border-color:var(--navy);color:#fff}
+.vrow.total .vname{color:#fff}
+.vrow.total .vprice{color:var(--amber);font-size:22px}
+
+/* ---------- Offer ---------- */
+.offer{background:var(--navy);color:#fff;overflow:hidden}
+.offer::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 15% 30%,rgba(20,100,210,.4),transparent 50%),radial-gradient(circle at 90% 80%,rgba(20,100,210,.28),transparent 45%)}
+.offer .container{position:relative;z-index:2}
+.offer-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}
+@media(max-width:900px){.offer-grid{grid-template-columns:1fr;gap:40px}}
+.offer h2{font-size:clamp(28px,4vw,40px);color:#fff;margin-bottom:16px}
+.offer .lead{color:#c9d8ef;font-size:18px;font-weight:500;margin-bottom:28px;max-width:460px}
+.pack-list{display:flex;flex-direction:column;gap:12px}
+.pack-list li{display:flex;align-items:center;gap:12px;font-weight:600;color:#e6eefb;list-style:none;font-size:15.5px}
+.pack-list .pchk{width:24px;height:24px;border-radius:50%;background:rgba(32,169,90,.9);display:grid;place-items:center;flex:none}
+.price-card{
+  background:#fff;color:var(--text);border-radius:22px;padding:40px 34px;
+  box-shadow:0 40px 80px -24px rgba(0,0,0,.5);text-align:center;
+}
+.price-card .from{color:var(--text-2);font-weight:600;font-size:16px}
+.price-card .from s{color:#9aa7ba}
+.price-card .amount{font-size:64px;font-weight:800;color:var(--navy);letter-spacing:-.03em;line-height:1;margin:6px 0 4px}
+.price-card .amount small{font-size:26px;vertical-align:super;margin-right:2px}
+.price-card .install{color:var(--text-2);font-weight:600;font-size:16px;margin-bottom:26px}
+.price-card .btn{margin-bottom:18px}
+.secure-row{display:flex;flex-direction:column;gap:9px;align-items:center;font-size:13.5px;color:var(--text-2);font-weight:600}
+.secure-row div{display:flex;align-items:center;gap:8px}
+.secure-row svg{width:16px;height:16px;color:var(--green);flex:none}
+
+/* ---------- Decision ---------- */
+.decision{background:var(--bg-alt);text-align:center}
+.decision .inner{max-width:760px;margin:0 auto}
+.decision p{font-size:clamp(18px,2.3vw,22px);color:var(--text);margin-bottom:20px;font-weight:500}
+.decision p.strong{font-weight:800;color:var(--navy)}
+.decision .btn{margin-top:22px}
+
+/* ---------- Authority ---------- */
+.authority{background:var(--bg)}
+.auth-wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:52px;align-items:center}
+@media(max-width:860px){.auth-wrap{grid-template-columns:1fr;gap:36px}}
+.auth-photo{border-radius:var(--radius);aspect-ratio:4/5;overflow:hidden;box-shadow:var(--shadow-lg);background:linear-gradient(160deg,#274063,#0D2B5B);position:relative}
+.auth-body h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:8px}
+.auth-body .role{color:var(--blue);font-weight:700;margin-bottom:20px;font-size:16px}
+.auth-body p{color:var(--text-2);margin-bottom:16px;font-size:16.5px;font-weight:500}
+.auth-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+@media(max-width:520px){.auth-stats{grid-template-columns:1fr}}
+.astat{background:var(--bg-alt);border:1px solid var(--border);border-radius:14px;padding:20px}
+.astat .num{font-size:30px;font-weight:800;color:var(--navy);letter-spacing:-.02em;line-height:1}
+.astat .lbl{font-size:13.5px;color:var(--text-2);font-weight:600;margin-top:5px}
+
+/* ---------- Offer repeat ---------- */
+.repeat{background:var(--blue-light)}
+.repeat-card{
+  background:#fff;border:1px solid var(--border);border-radius:22px;
+  padding:44px;box-shadow:var(--shadow-md);
+  display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;max-width:960px;margin:0 auto;
+}
+@media(max-width:760px){.repeat-card{grid-template-columns:1fr;gap:28px;padding:32px}}
+.repeat-card h3{font-size:24px;margin-bottom:18px}
+.repeat-mini li{display:flex;align-items:center;gap:10px;list-style:none;font-weight:600;font-size:15px;padding:6px 0;color:var(--text)}
+.repeat-mini .pchk{width:22px;height:22px;border-radius:50%;background:var(--green);display:grid;place-items:center;flex:none}
+.repeat-price{text-align:center;border-left:1px solid var(--border);padding-left:36px}
+@media(max-width:760px){.repeat-price{border-left:none;border-top:1px solid var(--border);padding-left:0;padding-top:28px}}
+.repeat-price .amount{font-size:48px;font-weight:800;color:var(--navy);line-height:1}
+.repeat-price .amount small{font-size:22px;vertical-align:super}
+.repeat-price .install{color:var(--text-2);font-weight:600;margin-bottom:20px;font-size:15px}
+.repeat-price .immediate{margin-top:14px;font-size:13px;color:var(--green);font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px}
+
+/* ---------- FAQ ---------- */
+.faq{background:var(--bg)}
+.faq-list{max-width:820px;margin:44px auto 0;display:flex;flex-direction:column;gap:14px}
+.faq-item{border:1px solid var(--border);border-radius:14px;background:#fff;overflow:hidden;transition:box-shadow .3s,border-color .3s}
+.faq-item.open{box-shadow:var(--shadow-sm);border-color:#c3d6f2}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;cursor:pointer;
+  font-family:inherit;font-weight:700;font-size:17px;color:var(--text);
+  padding:22px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;
+}
+.faq-q:focus-visible{outline:3px solid var(--blue);outline-offset:-3px;border-radius:14px}
+.faq-icon{width:30px;height:30px;flex:none;border-radius:50%;background:var(--blue-light);color:var(--blue);display:grid;place-items:center;font-size:20px;font-weight:700;transition:transform .3s var(--ease),background .3s}
+.faq-item.open .faq-icon{background:var(--blue);color:#fff}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s var(--ease)}
+.faq-a-inner{padding:0 24px 24px;color:var(--text-2);font-weight:500;font-size:16px}
+
+/* ---------- Footer ---------- */
+footer{background:var(--navy);color:#c9d8ef;padding:56px 0 30px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,.12)}
+@media(max-width:720px){.foot-grid{grid-template-columns:1fr;gap:28px}}
+.foot-brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:#fff;margin-bottom:14px}
+.foot-grid p{font-size:14.5px;max-width:340px;font-weight:500}
+.foot-col h4{color:#fff;font-size:14px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:16px;font-weight:700}
+.foot-col a{display:block;font-size:14.5px;padding:6px 0;color:#c9d8ef;transition:color .2s}
+.foot-col a:hover{color:#fff}
+.foot-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:22px;font-size:13px;color:#8ea3c4}
+.foot-bottom a{color:#8ea3c4}
+
+/* ---------- Sticky mobile CTA ---------- */
+.sticky-cta{
+  position:fixed;left:0;right:0;bottom:0;z-index:60;padding:12px 16px;
+  background:rgba(255,255,255,.92);backdrop-filter:blur(10px);
+  border-top:1px solid var(--border);box-shadow:0 -8px 24px -12px rgba(13,43,91,.25);
+  transform:translateY(120%);transition:transform .4s var(--ease);
+}
+.sticky-cta.show{transform:none}
+.sticky-cta .btn{width:100%;padding:16px}
+@media(min-width:769px){.sticky-cta{display:none}}
+
+.svg-shadow{filter:drop-shadow(0 30px 50px rgba(13,43,91,.28))}
+</style>
+</head>
+<body>
+
+<!-- ============ 1. HERO ============ -->
+<header class="hero">
+  <div class="container">
+    <div class="brand"><span class="brand-mark">&#9650;</span>Academia <span style="color:var(--blue)">Elite Fiscal</span></div>
+    <div class="hero-context"><span><i class="dot"></i>Preparação para o Simples Nacional em 2027</span></div>
+  </div>
+
+  <div class="container hero-inner">
+    <h1>Descubra como calcular o <span class="blue">novo Simples Nacional</span> e mostrar ao cliente a opção que pode <span class="blue">pagar menos impostos</span></h1>
+    <p class="hero-sub">Uma planilha prática com aula passo a passo — mesmo que você ainda não entenda as novas regras da Reforma Tributária.</p>
+
+    <div class="hero-badge">
+      <span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+      Aplicação prática para 2027
+    </div>
+
+    <div class="hero-mock">
+      <div class="floater f-econ"><small>Economia estimada</small><span class="big green">&minus; R$ 18.400/ano</span></div>
+      <div class="floater f-rec"><small>Decisão recomendada</small><span class="big" style="color:var(--green)">Regime Híbrido &check;</span></div>
+      <div class="floater f-comp"><small>Cálculo validado</small><span class="big blue">2 cenários</span></div>
+      <svg class="svg-shadow" viewBox="0 0 940 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Notebook exibindo a Calculadora do Simples Nacional comparando Simples Convencional e Regime Híbrido, com o Regime Híbrido recomendado em verde">
+        <rect x="150" y="40" width="640" height="410" rx="18" fill="#0D2B5B"/>
+        <rect x="162" y="52" width="616" height="386" rx="10" fill="#F5F7FA"/>
+        <rect x="162" y="52" width="616" height="52" rx="10" fill="#0D2B5B"/>
+        <rect x="162" y="86" width="616" height="18" fill="#0D2B5B"/>
+        <circle cx="188" cy="78" r="5" fill="#F5B62A"/><circle cx="206" cy="78" r="5" fill="#20A95A"/><circle cx="224" cy="78" r="5" fill="#1464D2"/>
+        <text x="400" y="83" fill="#fff" font-family="Manrope,sans-serif" font-size="15" font-weight="700" text-anchor="middle">Calculadora do Simples Nacional</text>
+        <text x="188" y="140" fill="#132238" font-family="Manrope,sans-serif" font-size="16" font-weight="800">Comparativo de cenários &mdash; 2027</text>
+        <rect x="188" y="158" width="272" height="196" rx="12" fill="#fff" stroke="#DCE3EC"/>
+        <text x="208" y="188" fill="#617086" font-family="Manrope" font-size="12" font-weight="700" letter-spacing="1">SIMPLES CONVENCIONAL</text>
+        <text x="208" y="228" fill="#132238" font-family="Manrope" font-size="30" font-weight="800">R$ 96.800</text>
+        <text x="208" y="248" fill="#617086" font-family="Manrope" font-size="12" font-weight="600">imposto anual estimado</text>
+        <rect x="208" y="266" width="232" height="12" rx="6" fill="#EAF2FF"/>
+        <rect x="208" y="266" width="232" height="12" rx="6" fill="#617086"/>
+        <text x="208" y="312" fill="#617086" font-family="Manrope" font-size="12.5" font-weight="600">Carga efetiva</text>
+        <text x="440" y="312" fill="#132238" font-family="Manrope" font-size="12.5" font-weight="800" text-anchor="end">12,4%</text>
+        <rect x="480" y="158" width="272" height="196" rx="12" fill="#F0FBF4" stroke="#20A95A" stroke-width="2"/>
+        <rect x="612" y="146" width="140" height="26" rx="13" fill="#20A95A"/>
+        <text x="682" y="164" fill="#fff" font-family="Manrope" font-size="11.5" font-weight="800" text-anchor="middle">RECOMENDADO &check;</text>
+        <text x="500" y="188" fill="#20A95A" font-family="Manrope" font-size="12" font-weight="700" letter-spacing="1">REGIME HÍBRIDO</text>
+        <text x="500" y="228" fill="#0D2B5B" font-family="Manrope" font-size="30" font-weight="800">R$ 78.400</text>
+        <text x="500" y="248" fill="#617086" font-family="Manrope" font-size="12" font-weight="600">imposto anual estimado</text>
+        <rect x="500" y="266" width="232" height="12" rx="6" fill="#d8f2e2"/>
+        <rect x="500" y="266" width="176" height="12" rx="6" fill="#20A95A"/>
+        <text x="500" y="312" fill="#617086" font-family="Manrope" font-size="12.5" font-weight="600">Carga efetiva</text>
+        <text x="732" y="312" fill="#20A95A" font-family="Manrope" font-size="12.5" font-weight="800" text-anchor="end">10,0%</text>
+        <rect x="188" y="372" width="564" height="46" rx="10" fill="#0D2B5B"/>
+        <text x="208" y="400" fill="#c9d8ef" font-family="Manrope" font-size="13" font-weight="600">Economia ao optar pelo Regime Híbrido</text>
+        <text x="732" y="401" fill="#F5B62A" font-family="Manrope" font-size="18" font-weight="800" text-anchor="end">R$ 18.400 / ano</text>
+        <path d="M92 450 h756 l40 42 H52 z" fill="#123061"/>
+        <rect x="52" y="490" width="836" height="10" rx="5" fill="#0D2B5B"/>
+        <rect x="410" y="450" width="120" height="10" rx="5" fill="#1d3f70"/>
+      </svg>
+    </div>
+
+    <a href="#oferta" class="scroll-cue" aria-label="Continuar lendo">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+    </a>
+  </div>
+</header>
+
+<!-- ============ 2. SOCIAL PROOF ============ -->
+<section class="sec proof">
+  <div class="container">
+    <div class="center reveal">
+      <h2 class="sec-title">Contadores que já se anteciparam a 2027</h2>
+      <p class="sec-lead">Profissionais fiscais usando a calculadora para chegar às reuniões com a resposta pronta.</p>
+    </div>
+    <div class="proof-grid">
+      <div class="tcard reveal">
+        <div class="stars" aria-label="5 de 5 estrelas"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1z"/></svg></div>
+        <p>"Rodei o cenário de três clientes na mesma tarde. Cheguei na reunião com o número na mão — o cliente sentiu que eu já tinha resolvido o problema dele." <span class="placeholder-tag">depoimento placeholder</span></p>
+        <div class="tperson"><div class="tavatar">CM</div><div><strong>Carla Mendes</strong><small>Contadora — Escritório próprio</small></div></div>
+      </div>
+      <div class="tcard reveal">
+        <div class="stars" aria-label="5 de 5 estrelas"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1z"/></svg></div>
+        <p>"Eu adiava estudar a reforma há meses. A aula e a planilha me deram uma resposta técnica e defensável sem precisar decorar lei." <span class="placeholder-tag">depoimento placeholder</span></p>
+        <div class="tperson"><div class="tavatar">RA</div><div><strong>Rafael Antunes</strong><small>Analista Fiscal — Contabilidade</small></div></div>
+      </div>
+      <div class="tcard reveal">
+        <div class="stars" aria-label="5 de 5 estrelas"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1z"/></svg></div>
+        <p>"O checklist anti-erro salvou uma apuração que eu teria enviado com vedação. Vale muito mais do que custou." <span class="placeholder-tag">depoimento placeholder</span></p>
+        <div class="tperson"><div class="tavatar">JT</div><div><strong>Juliana Teixeira</strong><small>Contadora — Assessoria tributária</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. DOR LATENTE ============ -->
+<section class="sec pain">
+  <div class="container two-col">
+    <div class="reveal">
+      <span class="eyebrow">A conversa que está chegando</span>
+      <h2 class="sec-title" style="margin-bottom:24px">Você sabe que 2027 está chegando.</h2>
+      <p>E sabe que, quando chegar, o cliente vai te ligar com uma pergunta simples: <span style="font-weight:700;color:var(--navy)">"isso vai aumentar ou diminuir meu imposto?"</span></p>
+      <p class="q">Você vai saber responder?</p>
+      <p>Porque enquanto você não souber calcular a diferença entre o Simples convencional e o híbrido, esse cliente vai perguntar pra outro contador. Um que já testou a planilha, já rodou o cenário, já sabe dizer o número.</p>
+      <p>Não é sobre entender a reforma na teoria. É sobre chegar na reunião com a conta pronta — e o cliente perceber que você já resolveu o problema dele antes mesmo de ele perguntar.</p>
+    </div>
+    <div class="pain-visual reveal">
+      <div class="qcard qc1"><small>Cliente pergunta</small>"Vou pagar mais ou menos em 2027?"</div>
+      <div class="pain-photo" role="img" aria-label="Contador preocupado analisando informações fiscais">
+        <svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a3f5c"/><stop offset="1" stop-color="#0D2B5B"/></linearGradient>
+            <linearGradient id="deskg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16335f"/><stop offset="1" stop-color="#0b2249"/></linearGradient>
+            <radialGradient id="vg" cx="0.5" cy="0.4" r="0.8"><stop offset="0.6" stop-color="#06152e" stop-opacity="0"/><stop offset="1" stop-color="#06152e"/></radialGradient>
+          </defs>
+          <rect width="400" height="500" fill="url(#pg)"/>
+          <rect x="0" y="380" width="400" height="120" fill="url(#deskg)"/>
+          <rect x="230" y="150" width="150" height="110" rx="8" fill="#0a1f42" stroke="#20406f"/>
+          <rect x="244" y="166" width="80" height="8" rx="4" fill="#3a5a8f"/>
+          <rect x="244" y="182" width="122" height="6" rx="3" fill="#28466f"/>
+          <rect x="244" y="196" width="100" height="6" rx="3" fill="#28466f"/>
+          <rect x="244" y="212" width="122" height="6" rx="3" fill="#28466f"/>
+          <rect x="244" y="230" width="60" height="14" rx="4" fill="#F5B62A" opacity=".8"/>
+          <circle cx="150" cy="215" r="46" fill="#e9d3bf"/>
+          <path d="M104 300 q46 -42 92 0 v90 h-92 z" fill="#20375b"/>
+          <path d="M110 210 q40 -70 80 -6 q6 -34 -40 -40 q-46 4 -40 46z" fill="#3a4a63"/>
+          <path d="M118 176 q-18 -14 -8 -34" stroke="#e9d3bf" stroke-width="15" fill="none" stroke-linecap="round"/>
+          <rect width="400" height="500" fill="url(#vg)"/>
+        </svg>
+      </div>
+      <div class="qcard qc2"><small>Cliente cobra</small>"Meu concorrente já sabe o número dele."</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. TRANSIÇÃO ============ -->
+<section class="sec transition">
+  <div class="container">
+    <div class="center reveal">
+      <p class="k">Essa dúvida tem resposta.</p>
+      <p>E ela não exige que você vire especialista em reforma tributária da noite pro dia.</p>
+      <p>Existe uma planilha que faz essa conta por você — compara o Simples convencional com o híbrido e aponta qual opção é melhor pra cada cliente, considerando 2027.</p>
+      <p class="k">Você não precisa decorar lei. Precisa saber onde clicar.</p>
+      <p>É isso que a Calculadora do Simples Nacional entrega.</p>
+    </div>
+    <div class="flow reveal">
+      <div class="flow-step">
+        <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
+        <span>Inserir dados</span>
+      </div>
+      <span class="flow-arrow"><svg width="30" height="24" viewBox="0 0 30 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h24"/><path d="M20 6l6 6-6 6"/></svg></span>
+      <div class="flow-step">
+        <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="10" width="4" height="8"/><rect x="14" y="6" width="4" height="12"/></svg></span>
+        <span>Comparar cenários</span>
+      </div>
+      <span class="flow-arrow"><svg width="30" height="24" viewBox="0 0 30 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h24"/><path d="M20 6l6 6-6 6"/></svg></span>
+      <div class="flow-step">
+        <span class="ic" style="background:rgba(32,169,90,.28);color:#7ee0a5"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
+        <span>Identificar a melhor opção</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. RESULTADOS ============ -->
+<section class="sec results">
+  <div class="container">
+    <div class="center reveal">
+      <span class="eyebrow">A partir de agora, você vai</span>
+      <h2 class="sec-title">Resultados práticos, não teoria</h2>
+      <p class="sec-lead">Cinco mudanças concretas na sua rotina a partir do momento em que abrir a calculadora.</p>
+    </div>
+    <div class="res-grid">
+      <div class="rcard featured reveal">
+        <span class="flag"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1z"/></svg>Mais importante</span>
+        <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/></svg></div>
+        <h3>Ver o regime mais vantajoso</h3>
+        <p>Abrir a planilha, inserir os dados do cliente e ver qual regime — convencional ou híbrido — é mais vantajoso.</p>
+      </div>
+      <div class="rcard reveal">
+        <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+        <h3>Chegar com a resposta pronta</h3>
+        <p>Entrar na reunião com o número calculado e a recomendação definida, antes mesmo do cliente perguntar.</p>
+      </div>
+      <div class="rcard reveal">
+        <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+        <h3>Entender o passo a passo</h3>
+        <p>Compreender, de forma prática, as mudanças do Simples Nacional na Reforma Tributária.</p>
+      </div>
+      <div class="rcard reveal">
+        <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        <h3>Parar de adiar 2027</h3>
+        <p>Encerrar a procrastinação e assumir a conversa sobre a transição com segurança.</p>
+      </div>
+      <div class="rcard reveal">
+        <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <h3>Resposta defensável</h3>
+        <p>Ter uma justificativa técnica e defensável para apresentar e sustentar diante do cliente.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. ENTREGÁVEIS ============ -->
+<section class="sec deliver">
+  <div class="container">
+    <div class="center reveal">
+      <span class="eyebrow">O que você recebe</span>
+      <h2 class="sec-title">Tudo o que acompanha a calculadora</h2>
+      <p class="sec-lead">Uma aula completa, a ferramenta central de cálculo e dois checklists anti-erro.</p>
+    </div>
+    <div class="del-grid">
+      <div class="dcard main reveal">
+        <span class="seal">Material principal</span>
+        <div class="thumb"><svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="9" x2="9" y2="21"/><line x1="3" y1="15" x2="21" y2="15"/></svg></div>
+        <div>
+          <span class="tag ferramenta">Ferramenta</span>
+          <h3>Planilha de Cálculo do Simples Nacional Híbrido</h3>
+          <p>A ferramenta central: compara o Simples convencional com o regime híbrido, calcula a diferença de imposto e aponta a opção recomendada para cada cliente, já considerando 2027.</p>
+        </div>
+      </div>
+      <div class="dcard reveal">
+        <div class="thumb"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></div>
+        <div>
+          <span class="tag aula">Aula</span>
+          <h3>Aulão do Simples Nacional na Reforma</h3>
+          <p>Aula passo a passo que traduz as mudanças do Simples na Reforma Tributária em linguagem prática e aplicável ao seu dia a dia.</p>
+        </div>
+      </div>
+      <div class="dcard reveal">
+        <div class="thumb"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+        <div>
+          <span class="tag checklist">Checklist</span>
+          <h3>Checklist Anti-Erro de Vedações 2026</h3>
+          <p>Um guia objetivo para não escorregar nas vedações do Simples e evitar erros que comprometem a apuração.</p>
+        </div>
+      </div>
+      <div class="dcard reveal">
+        <div class="thumb"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg></div>
+        <div>
+          <span class="tag checklist">Checklist</span>
+          <h3>Checklist de Apuração Passo a Passo</h3>
+          <p>O roteiro completo para conduzir a apuração do Simples sem pular etapas, do primeiro dado ao número final.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. PARA QUEM SERVE ============ -->
+<section class="sec forwhom">
+  <div class="container">
+    <div class="center reveal">
+      <span class="eyebrow">Antes de decidir</span>
+      <h2 class="sec-title">Isto é para você?</h2>
+      <p class="sec-lead">Seja honesto com o seu momento. A calculadora resolve um problema específico.</p>
+    </div>
+    <div class="fw-grid">
+      <div class="fw-col fw-yes reveal">
+        <h3><span class="fw-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Serve para você que</h3>
+        <div class="fw-item"><span class="fw-ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>É contador ou profissional fiscal e atende clientes no Simples Nacional.</div>
+        <div class="fw-item"><span class="fw-ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Quer se antecipar às mudanças de 2027 sem virar especialista em reforma.</div>
+        <div class="fw-item"><span class="fw-ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Precisa de uma resposta prática e rápida para levar à reunião.</div>
+        <div class="fw-item"><span class="fw-ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Valoriza uma ferramenta pronta em vez de montar planilhas do zero.</div>
+      </div>
+      <div class="fw-col fw-no reveal">
+        <h3><span class="fw-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg></span>Não serve para quem</h3>
+        <div class="fw-item"><span class="fw-ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg></span>Busca um curso acadêmico e aprofundado de legislação tributária.</div>
+        <div class="fw-item"><span class="fw-ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg></span>Não atende clientes optantes pelo Simples Nacional.</div>
+        <div class="fw-item"><span class="fw-ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg></span>Espera uma solução mágica que dispensa qualquer análise do próprio caso.</div>
+        <div class="fw-item"><span class="fw-ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg></span>Prefere adiar a conversa sobre 2027 e resolver na última hora.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. ANCORAGEM DE VALOR ============ -->
+<section class="sec anchor">
+  <div class="container anchor-wrap">
+    <div class="reveal">
+      <span class="eyebrow">O valor real da entrega</span>
+      <h2 class="sec-title" style="margin-bottom:24px">Quanto isso valeria como serviço?</h2>
+      <p>Só a planilha de comparativo Simples convencional x híbrido, feita sob medida pra 2027, já teria valor de <span class="hl">R$ 500</span> se contratada como serviço avulso de consultoria.</p>
+      <p>Some a isso o aulão passo a passo e os dois checklists anti-erro — e o valor de entrega passa longe de qualquer preço de low ticket.</p>
+      <p class="hl" style="font-size:20px">Mas esse não é o valor que você vai pagar.</p>
+    </div>
+    <div class="value-stack reveal">
+      <div class="vrow"><span class="vname"><span class="vic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="9" x2="9" y2="21"/></svg></span>Planilha de comparação híbrido x convencional</span><span class="vprice">R$ 500</span></div>
+      <div class="vrow"><span class="vname"><span class="vic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></span>Aulão do Simples na Reforma</span><span class="vprice">incluso</span></div>
+      <div class="vrow"><span class="vname"><span class="vic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>Checklist Anti-Erro de Vedações 2026</span><span class="vprice">incluso</span></div>
+      <div class="vrow"><span class="vname"><span class="vic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span>Checklist de Apuração Passo a Passo</span><span class="vprice">incluso</span></div>
+      <div class="vrow total"><span class="vname">Valor total de entrega</span><span class="vprice">R$ 500+</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9. OFERTA ============ -->
+<section class="sec offer" id="oferta">
+  <div class="container">
+    <div class="offer-grid">
+      <div class="reveal">
+        <span class="eyebrow" style="background:rgba(245,182,42,.15);color:var(--amber)">Acesso imediato</span>
+        <h2>Leve a calculadora completa e chegue pronto pra 2027</h2>
+        <p class="lead">Planilha, aula e os dois checklists reunidos em um único pacote — pronto para usar com o seu primeiro cliente hoje.</p>
+        <div style="max-width:420px;margin-top:8px">
+          <svg viewBox="0 0 420 240" xmlns="http://www.w3.org/2000/svg" class="svg-shadow" role="img" aria-label="Pacote premium contendo a planilha, a aula e os checklists">
+            <rect x="18" y="70" width="150" height="150" rx="12" fill="#123061" stroke="#2a4d82"/>
+            <rect x="34" y="86" width="90" height="9" rx="4" fill="#3a5a8f"/><rect x="34" y="104" width="118" height="6" rx="3" fill="#28466f"/><rect x="34" y="118" width="100" height="6" rx="3" fill="#28466f"/><rect x="34" y="150" width="70" height="20" rx="5" fill="#20A95A"/>
+            <rect x="150" y="40" width="160" height="170" rx="14" fill="#fff"/>
+            <rect x="170" y="62" width="120" height="10" rx="5" fill="#0D2B5B"/><rect x="170" y="84" width="120" height="7" rx="3" fill="#DCE3EC"/><rect x="170" y="100" width="90" height="7" rx="3" fill="#DCE3EC"/><rect x="170" y="128" width="120" height="46" rx="8" fill="#EAF2FF"/><rect x="182" y="142" width="60" height="8" rx="4" fill="#1464D2"/><rect x="182" y="156" width="96" height="6" rx="3" fill="#9cc0f2"/>
+            <rect x="292" y="80" width="110" height="130" rx="12" fill="#F5B62A"/>
+            <path d="M320 130 l14 14 26 -28" fill="none" stroke="#3d2c00" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="347" y="184" fill="#3d2c00" font-family="Manrope" font-size="12" font-weight="800" text-anchor="middle">BÔNUS</text>
+          </svg>
+        </div>
+        <ul class="pack-list" style="margin-top:24px">
+          <li><span class="pchk"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Planilha de Cálculo do Simples Nacional Híbrido</li>
+          <li><span class="pchk"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Aulão do Simples Nacional na Reforma</li>
+          <li><span class="pchk"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Checklist Anti-Erro de Vedações 2026</li>
+          <li><span class="pchk"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Checklist de Apuração Passo a Passo</li>
+        </ul>
+      </div>
+      <div class="price-card reveal">
+        <div class="from">De <s>R$ 500</s> em valor entregue, por apenas:</div>
+        <div class="amount"><small>R$</small>47<small style="font-size:22px">,00</small></div>
+        <div class="install">ou 11x de R$ 5,14 no cartão</div>
+        <a href="#" class="btn btn-cta btn-lg">QUERO A CALCULADORA AGORA</a>
+        <div class="secure-row">
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Pagamento 100% seguro</div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9z"/></svg>Acesso imediato após a compra</div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Ferramenta pronta para usar</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10. REFORÇO DE DECISÃO ============ -->
+<section class="sec decision">
+  <div class="container inner reveal">
+    <span class="eyebrow">A transição não espera</span>
+    <p>Você pode fechar essa página agora e continuar sem saber responder quando o cliente perguntar sobre 2027.</p>
+    <p class="strong">Ou pode abrir a planilha hoje, rodar o cenário do seu primeiro cliente, e já saber a resposta antes da próxima reunião.</p>
+    <p>A transição começa em 2027. Ela não espera você se sentir pronto.</p>
+    <a href="#oferta" class="btn btn-cta btn-lg">QUERO A CALCULADORA AGORA</a>
+  </div>
+</section>
+
+<!-- ============ 11. AUTORIDADE ============ -->
+<section class="sec authority">
+  <div class="container auth-wrap">
+    <div class="auth-photo reveal" role="img" aria-label="Especialista responsável pela Academia Elite Fiscal">
+      <svg viewBox="0 0 400 500" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#31527d"/><stop offset="1" stop-color="#0D2B5B"/></linearGradient>
+          <linearGradient id="av" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1f42" stop-opacity="0"/><stop offset="1" stop-color="#0a1f42"/></linearGradient>
+        </defs>
+        <rect width="400" height="500" fill="url(#ag)"/>
+        <circle cx="200" cy="200" r="80" fill="#e9d3bf"/>
+        <path d="M120 340 q80 -90 160 0 v160 h-160z" fill="#f5f7fa"/>
+        <path d="M150 350 q50 -30 100 0 v150 h-100z" fill="#1464D2"/>
+        <path d="M156 190 q44 -80 88 0 q8 -40 -44 -46 q-52 6 -44 46z" fill="#3a4a63"/>
+        <rect width="400" height="130" y="370" fill="url(#av)"/>
+      </svg>
+    </div>
+    <div class="auth-body reveal">
+      <span class="eyebrow">Quem está por trás</span>
+      <h2>Academia Elite Fiscal</h2>
+      <div class="role">Especialista responsável — [Nome do especialista]</div>
+      <p>A Academia Elite Fiscal nasceu para traduzir temas tributários complexos em ferramentas práticas que o contador aplica no mesmo dia. Nossa missão é simples: transformar mudança de legislação em vantagem competitiva para quem atende clientes no Simples Nacional.</p>
+      <p>[Espaço reservado para a biografia do especialista: formação, anos de atuação na área fiscal e experiência prática com apuração e planejamento tributário. Substitua este texto pelos dados reais.]</p>
+      <div class="auth-stats">
+        <div class="astat"><div class="num">+10 anos</div><div class="lbl">de atuação fiscal</div></div>
+        <div class="astat"><div class="num">+3.000</div><div class="lbl">alunos e contadores</div></div>
+        <div class="astat"><div class="num">Simples</div><div class="lbl">Nacional &amp; Reforma</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 12. REPETIÇÃO DA OFERTA ============ -->
+<section class="sec repeat">
+  <div class="container">
+    <div class="center reveal" style="margin-bottom:40px"><h2 class="sec-title">Comece hoje pela sua próxima reunião</h2></div>
+    <div class="repeat-card reveal">
+      <div>
+        <h3>Calculadora do Simples Nacional + bônus</h3>
+        <ul class="repeat-mini">
+          <li><span class="pchk"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Planilha de Cálculo do Simples Híbrido</li>
+          <li><span class="pchk"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Aulão do Simples na Reforma</li>
+          <li><span class="pchk"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Checklist Anti-Erro de Vedações 2026</li>
+          <li><span class="pchk"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Checklist de Apuração Passo a Passo</li>
+        </ul>
+      </div>
+      <div class="repeat-price">
+        <div class="amount"><small>R$</small>47</div>
+        <div class="install">ou 11x de R$ 5,14</div>
+        <a href="#" class="btn btn-cta">QUERO A CALCULADORA AGORA</a>
+        <div class="immediate"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9z"/></svg>Acesso imediato</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 13. FAQ ============ -->
+<section class="sec faq">
+  <div class="container">
+    <div class="center reveal">
+      <span class="eyebrow">Perguntas frequentes</span>
+      <h2 class="sec-title">Ainda com dúvida?</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">Preciso entender de Reforma Tributária para usar?<span class="faq-icon">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner">Não. A planilha faz o cálculo por você e o aulão explica o passo a passo em linguagem prática. Você não precisa decorar lei — precisa saber onde inserir os dados e ler o resultado.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">Como recebo o acesso depois da compra?<span class="faq-icon">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner">O acesso é imediato. Assim que o pagamento é confirmado, você recebe a planilha, a aula e os dois checklists para começar a usar com o seu primeiro cliente ainda hoje.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">A planilha funciona para qualquer cliente do Simples?<span class="faq-icon">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner">Ela foi desenhada para comparar o Simples convencional com o regime híbrido considerando as regras de 2027. Você insere os dados do cliente e a ferramenta aponta a opção mais vantajosa para cada caso.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">Em quais programas a planilha abre?<span class="faq-icon">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner">A planilha é compatível com os editores de planilha mais usados no dia a dia do contador. Você abre, insere os dados e usa — sem instalar nada complexo.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">Por que agora, se a transição só começa em 2027?<span class="faq-icon">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner">Porque a dúvida do cliente chega antes da mudança. Quem já sabe rodar o cenário responde primeiro — e é esse contador que o cliente enxerga como referência quando o assunto é 2027.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">Recebo atualizações do material?<span class="faq-icon">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner">Sim. O conteúdo acompanha as definições sobre o Simples Nacional na Reforma, para que a sua análise continue coerente com as regras conforme elas se consolidam rumo a 2027.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 14. RODAPÉ ============ -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand"><span class="brand-mark">&#9650;</span>Academia Elite Fiscal</div>
+        <p>Ferramentas práticas para contadores traduzirem mudanças tributárias em vantagem competitiva. Preparando profissionais fiscais para o Simples Nacional em 2027.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Institucional</h4>
+        <a href="#">Sobre a Academia</a>
+        <a href="#oferta">A Calculadora</a>
+        <a href="#">Contato</a>
+        <a href="#">Suporte</a>
+      </div>
+      <div class="foot-col">
+        <h4>Legal</h4>
+        <a href="#">Termos de uso</a>
+        <a href="#">Política de privacidade</a>
+        <a href="#">Política de reembolso</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Academia Elite Fiscal. Todos os direitos reservados.</span>
+      <span>Este material tem caráter educativo e não substitui a análise individual de cada caso.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="sticky-cta" id="stickyCta">
+  <a href="#oferta" class="btn btn-cta">Quero a calculadora</a>
+</div>
+
+<script>
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
+},{threshold:.14,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+document.querySelectorAll('.faq-q').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const item=btn.closest('.faq-item');
+    const ans=item.querySelector('.faq-a');
+    const open=item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(o=>{
+      o.classList.remove('open');o.querySelector('.faq-a').style.maxHeight=null;
+      o.querySelector('.faq-icon').textContent='+';o.querySelector('.faq-q').setAttribute('aria-expanded','false');
+    });
+    if(!open){
+      item.classList.add('open');ans.style.maxHeight=ans.scrollHeight+'px';
+      item.querySelector('.faq-icon').textContent='–';btn.setAttribute('aria-expanded','true');
+    }
+  });
+});
+
+const sticky=document.getElementById('stickyCta');
+const offer=document.getElementById('oferta');
+window.addEventListener('scroll',()=>{
+  const y=window.scrollY;
+  const offerTop=offer.getBoundingClientRect().top+window.scrollY;
+  const past=y>window.innerHeight*0.9;
+  const nearOffer=y>offerTop-window.innerHeight && y<offerTop+offer.offsetHeight;
+  if(past && !nearOffer){sticky.classList.add('show')}else{sticky.classList.remove('show')}
+},{passive:true});
+</script>
+</body>
+</html>
